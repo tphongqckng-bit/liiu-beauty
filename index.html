@@ -227,15 +227,13 @@ a{color:#F3EEEB}a:hover{color:#F48FA4}
 <h2 style="margin: 0; font-size: clamp(36px, 4vw, 56px); font-weight: 500; letter-spacing: -0.02em; line-height: 1.1">Xem quy trình thực tế tại LIIU</h2>
 <p style="margin: 0; color: #B9AFAB; line-height: 1.7">Từ tư vấn dáng, đo tỉ lệ, đến kết quả sau khi phun – minh bạch từng bước.</p>
 </div>
-<div style="display: flex; flex-direction: column; gap: 16px">
-<figure style="margin: 0; display: flex; flex-direction: column; gap: 10px; width: 100%; max-width: 360px">
-<video controls playsinline preload="metadata" poster="images/video-noi-mi-ket-qua.jpg" width="720" height="1280" style="width: 100%; height: auto; aspect-ratio: 720 / 1280; display: block; background: #241F20; object-fit: contain">
-<source src="videos/noi-mi-ket-qua.mp4" type="video/mp4">
-Trình duyệt của bạn không phát được video này.
-</video>
-<figcaption style="font-size: 13px; color: #8C8280">Nối mi – kết quả thực tế tại LIIU (bấm để xem)</figcaption>
-</figure>
-<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(130px, 100%), 1fr)); gap: 12px">
+
+<button type="button" data-video="videos/noi-mi-ket-qua.mp4" aria-label="Phát video: Nối mi – kết quả thực tế" style="position: relative; display: block; aspect-ratio: 9 / 16; background: #241F20; color: #F3EEEB; border: 0; padding: 0; font: inherit; cursor: pointer; overflow: hidden; text-align: left">
+<img src="images/video-noi-mi-ket-qua.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block">
+<span style="position: absolute; left: 0; right: 0; bottom: 0; padding: 40px 12px 14px; background: linear-gradient(transparent, rgba(19,17,18,0.85)); display: flex; align-items: center; gap: 8px; font-size: 13px">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M10 8.5l5 3.5-5 3.5z"></path></svg>Kết quả nối mi</span>
+</button>
 
 <a href="https://www.facebook.com/1836256361/videos/a.10222419063145501/1649634062581182" aria-label="Xem video trên Facebook: Chân mày sợi tả thực" style="position: relative; display: block; aspect-ratio: 9 / 16; background: #241F20; color: #F3EEEB; text-decoration: none; overflow: hidden">
 <img src="images/video-chan-may.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block">
@@ -255,7 +253,6 @@ Trình duyệt của bạn không phát được video này.
 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M10 8.5l5 3.5-5 3.5z"></path></svg>Nối mi</span>
 </a>
 
-</div>
 </div>
 </section>
 
@@ -308,5 +305,27 @@ Trình duyệt của bạn không phát được video này.
 <span>© LIIU Beauty</span><span>453/58 Lê Văn Sỹ, P. Nhiêu Lộc, TP.HCM · 098 332 59 49 · 09:00 – 18:00 mỗi ngày</span>
 </footer>
 </div>
+<dialog id="video-box" aria-label="Xem video" style="padding: 0; border: 0; background: transparent; max-width: 100vw; max-height: 100vh; overflow: visible">
+<div style="position: relative; display: flex; flex-direction: column; align-items: center; gap: 12px">
+<button type="button" id="video-close" aria-label="Đóng video" style="align-self: flex-end; width: 44px; height: 44px; border: 0; border-radius: 50%; background: #F3EEEB; color: #131112; font-size: 24px; line-height: 1; cursor: pointer">×</button>
+<video id="video-player" controls playsinline style="display: block; width: auto; height: auto; max-width: calc(100vw - 32px); max-height: calc(100vh - 100px); background: #000"></video>
+</div>
+</dialog>
+<style>#video-box::backdrop{background:rgba(10,9,9,.88)}</style>
+<script>
+{
+  const box = document.getElementById('video-box');
+  const player = document.getElementById('video-player');
+  const close = () => { player.pause(); player.removeAttribute('src'); player.load(); box.close(); };
+  document.querySelectorAll('[data-video]').forEach(btn => btn.addEventListener('click', () => {
+    player.src = btn.dataset.video;
+    box.showModal();
+    player.play().catch(() => {});
+  }));
+  document.getElementById('video-close').addEventListener('click', close);
+  box.addEventListener('click', e => { if (e.target === box) close(); });
+  box.addEventListener('cancel', e => { e.preventDefault(); close(); });
+}
+</script>
 </body>
 </html>

@@ -16,7 +16,7 @@ Dự án được làm trong Claude chat, sau đó chuyển sang Claude Code đ�
 1. **Mỗi lần sửa = một version mới, không ghi đè bản cũ.** Người dùng yêu cầu rõ để luôn quay lại được.
    - Commit lên `main`, rồi lưu thêm một nhánh `version-N` trỏ đúng commit đó:
      `git push origin main` và `git push origin HEAD:refs/heads/version-N`
-   - Các version hiện có: `version-1` → `version-4` (xem mục 6). **Version tiếp theo là `version-5`.**
+   - Các version hiện có: `version-1` → `version-6` (xem mục 6). **Version tiếp theo là `version-7`.**
    - Báo người dùng: version mới là số mấy, khác bản trước ở đâu.
    - Quay lại bản cũ: đưa nội dung của `version-N` về `main` bằng một commit mới (không xóa lịch sử), hoặc đổi Branch trong Settings → Pages.
    - (Trong phiên Claude chat, proxy không cho push tag nên dùng nhánh thay cho tag. Ở Claude Code có thể dùng thêm tag nếu muốn, nhưng vẫn giữ nhánh `version-N` cho thống nhất.)
@@ -95,7 +95,7 @@ CLAUDE.md                          File này
 | 03 | Xăm môi (Bylips) – thế mạnh của chị Linh | ~2 tiếng | Liên hệ |
 | 04 | Khử thâm môi | – | Liên hệ |
 | 05 | Xóa xăm & xóa chân mày cũ | – | Liên hệ |
-| 06 | Nối mi (classic, volume 2D–8D, mi thiết kế Katun/Anime/sole) | – | Liên hệ |
+| 06 | Nối mi (classic, volume 2D–8D, mi thiết kế Katun/Anime/sole) | – | Classic **250.000đ**; loại khác Liên hệ |
 | 07 | Uốn mi | – | Liên hệ |
 
 - **Đã bỏ theo yêu cầu:** Mini tattoo, Trang điểm dự tiệc, Phun mí, khối "Dặm lại miễn phí & bảo hành". Bài viết cũng không còn hứa "dặm lại miễn phí".
@@ -113,7 +113,7 @@ CLAUDE.md                          File này
    - Video "Nối mi" (Reel trên fanpage, https://www.facebook.com/reel/2200590337155278/) **có** nhúng được, nhưng đang trùng chủ đề với video nối mi mới — hỏi người dùng có muốn bỏ.
 2. **"Kỳ thi" hay "sự kiện":** phần Người sáng lập ghi "từng tham dự kỳ thi quốc tế tại Thái Lan", nhưng bài đăng gốc chỉ nói đi giao lưu/học hỏi. **Chưa được xác nhận** — hỏi lại, nếu không thi/không đạt giải thì sửa thành "sự kiện".
 3. **Tên miền riêng** (vd. `liiubeauty.vn`): khi người dùng mua, gắn vào GitHub Pages và đổi `og:image` sang tên miền mới.
-4. **Giá dịch vụ:** đang "Liên hệ" theo yêu cầu; cập nhật khi người dùng đưa giá.
+4. **Giá dịch vụ:** mới có giá nối mi classic (250.000đ, người dùng cung cấp 05/12/2026); các mục khác vẫn "Liên hệ", cập nhật khi người dùng đưa giá.
 5. (Tùy chọn) Cân nhắc **Cloudflare Pages / Netlify** thay GitHub Pages: điều khoản GitHub Pages không dành cho site phục vụ giao dịch thương mại (site này chỉ giới thiệu nên rủi ro thấp) và gói free bắt buộc repo public.
 
 ## 5. Lưu ý kỹ thuật đã biết
@@ -131,3 +131,4 @@ CLAUDE.md                          File này
 | `version-3` | Thêm video nối mi phát ngay trên trang (dạng khung lớn) |
 | `version-4` | Video nối mi thành ảnh bìa nhỏ như các video khác; bấm vào mở hộp xem đúng kích thước video |
 | `version-5` | Thêm file bàn giao này (CLAUDE.md), cập nhật README — giao diện không đổi |
+| `version-6` | Thêm giá nối mi classic 250.000đ (loại khác vẫn Liên hệ). Lần đầu làm qua pull request (nhánh `them-gia`) |

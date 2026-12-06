@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>LIIU Beauty – Phun xăm thẩm mỹ | Chân mày sợi tả thực, xăm môi</title>
 <meta name="description" content="LIIU Beauty – phun xăm thẩm mỹ chân mày sợi tả thực, xăm môi, khử thâm môi, xóa xăm, nối mi tại 453/58 Lê Văn Sỹ, P. Nhiêu Lộc, TP.HCM. Đặt lịch: 098 332 59 49.">
 <meta property="og:title" content="LIIU Beauty – Phun xăm thẩm mỹ">
@@ -12,321 +12,630 @@
 <meta name="theme-color" content="#131112">
 <link rel="icon" type="image/png" href="images/logo-sang.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="engine/scrollcraft.css">
 <style>
-*,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
-html{scroll-behavior:smooth}
-body{margin:0;background:#131112;overflow-x:hidden}
-img{max-width:100%}
-a[href^="mailto"]{overflow-wrap:anywhere}
-a{color:#F3EEEB}a:hover{color:#F48FA4}
+  :root {
+    --sc-canvas:     #131112;
+    --sc-surface:    #1d1819;
+    --sc-ink:        #F3EEEB;
+    --sc-ink-soft:   #BCB0AC;
+    --sc-accent:     #F48FA4;
+    --sc-accent-ink: #2a1016;
+    --sc-font-display: "Be Vietnam Pro", system-ui, sans-serif;
+    --sc-font-text:    "Be Vietnam Pro", system-ui, sans-serif;
+    --sc-font-mono:    "Be Vietnam Pro", system-ui, sans-serif;
+    --sc-shadow-color: 340 30% 3%;
+    --bar-h: 64px;
+    --mat: #0d0b0c;
+  }
+  html { scroll-padding-top: calc(var(--bar-h) + 8px); }
+  body { overflow-x: hidden; font-weight: 400; }
+  img { height: auto; }
+  .sc-display { font-weight: 500; }
+
+  .skip { position: absolute; left: -9999px; top: 8px; z-index: 100; background: var(--sc-accent); color: var(--sc-accent-ink); padding: 10px 14px; border-radius: var(--sc-r-sm); }
+  .skip:focus { left: 8px; }
+
+  /* ------------------------------------------------ index (the nav) -- */
+  .bar {
+    position: fixed; inset: 0 0 auto 0; z-index: var(--sc-z-chrome);
+    height: var(--bar-h);
+    display: flex; align-items: center; gap: var(--sc-4);
+    padding-inline: var(--sc-gutter);
+    background: color-mix(in oklab, var(--sc-canvas) 92%, transparent);
+    border-bottom: 1px solid var(--sc-hairline);
+  }
+  .bar__mark { flex: none; display: block; }
+  .bar__mark img { height: 34px; width: auto; }
+  .idx { flex: 1 1 auto; min-width: 0; overflow-x: auto; scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 14px, #000 calc(100% - 14px), transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 14px, #000 calc(100% - 14px), transparent 100%); }
+  .idx ol { padding-inline: 14px !important; }
+  .idx::-webkit-scrollbar { display: none; }
+  .idx ol { display: flex; gap: var(--sc-5); margin: 0; padding: 0 2px; list-style: none; white-space: nowrap; justify-content: center; }
+  .idx a {
+    display: inline-block; padding: 10px 0;
+    font-size: var(--sc-t-sm); color: var(--sc-ink-soft); text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: color var(--sc-d-fast) var(--sc-ease-out), border-color var(--sc-d-fast) var(--sc-ease-out);
+  }
+  .idx a[aria-current="true"] { color: var(--sc-ink); border-bottom-color: var(--sc-accent); }
+  @media (hover: hover) and (pointer: fine) { .idx a:hover { color: var(--sc-ink); } }
+
+  .btn {
+    flex: none; display: inline-flex; align-items: center; justify-content: center;
+    min-height: 44px; padding: 0 20px; border-radius: var(--sc-r-pill);
+    background: var(--sc-accent); color: var(--sc-accent-ink);
+    font-size: var(--sc-t-sm); font-weight: 500; text-decoration: none; white-space: nowrap;
+    box-shadow: var(--sc-e1);
+    transition: transform var(--sc-d-fast) var(--sc-ease-out), background-color var(--sc-d-fast) var(--sc-ease-out);
+  }
+  @media (hover: hover) and (pointer: fine) { .btn:hover { background: #f7a5b6; } }
+  .btn:active { transform: scale(0.97); }
+
+  /* ----------------------------------------------------------- labels -- */
+  .lbl { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: 6px 18px; font-size: var(--sc-t-sm); line-height: 1.5; }
+  .lbl dt { color: var(--sc-ink-soft); font-size: var(--sc-t-xs); letter-spacing: var(--sc-track-wide); text-transform: uppercase; padding-top: 0.15em; }
+  .lbl dd { margin: 0; color: var(--sc-ink); }
+  .lbl--rule { border-top: 1px solid var(--sc-hairline-strong); padding-top: var(--sc-4); }
+
+  /* ------------------------------------------------------ act 1 hero -- */
+  .hero { min-height: 100svh; padding: calc(var(--bar-h) + var(--sc-6)) var(--sc-gutter) var(--sc-7); display: flex; align-items: center; }
+  .hero__grid { width: 100%; max-width: var(--sc-maxw); margin-inline: auto; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--sc-8); align-items: center; }
+  .hero__copy > * + * { margin-top: var(--sc-6); }
+  .hero h1 { font-size: clamp(2.3rem, 0.9rem + 3.6vw, 4.6rem); line-height: 1.04; letter-spacing: -0.03em; }
+  .hero h1 em { font-style: italic; color: var(--sc-accent); font-weight: 400; }
+  .hero__copy .lbl { max-width: 30rem; }
+
+  .scene { position: relative; aspect-ratio: 1 / 1; max-height: min(76svh, 44rem); width: 100%; margin-inline: auto; isolation: isolate; }
+  .plane { position: absolute; }
+  .plane > .pt { width: 100%; height: 100%; transform: translate3d(calc(var(--mx, 0) * var(--pd, 0px)), calc(var(--my, 0) * var(--pd, 0px)), 0); }
+  .plane img { max-width: none; width: 100%; height: 100%; object-fit: cover; border-radius: var(--sc-r-md); }
+  .plane--far  { inset: 0 0 14% 22%; z-index: 0; --pd: 5px; }
+  .plane--far img { filter: brightness(0.42) saturate(0.7) blur(2px); transform: scale(1.08); border-radius: var(--sc-r-lg); }
+  .plane--mid  { left: 6%; top: 16%; width: 68%; aspect-ratio: 1200 / 1106; z-index: 1; --pd: 10px; }
+  .plane--mid img { box-shadow: var(--sc-e3); }
+  .plane--near { left: -2%; bottom: 2%; width: 30%; aspect-ratio: 607 / 911; z-index: 2; --pd: 18px; }
+  .plane--near img { border: 6px solid var(--mat); box-shadow: var(--sc-e3); object-position: 50% 20%; }
+  .scene__cap { position: absolute; right: 0; bottom: 0; z-index: 3; max-width: 16rem; font-size: var(--sc-t-xs); color: var(--sc-ink-soft); text-align: right; }
+
+  /* --------------------------------------------------- act 2 services -- */
+  .svc { padding: var(--sc-section) var(--sc-gutter) var(--sc-9); }
+  .svc__in { max-width: var(--sc-maxw); margin-inline: auto; display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--sc-8); }
+  .svc__head > * + * { margin-top: var(--sc-4); }
+  .svc__head .sc-body { max-width: 30ch; }
+  .svc ol { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--sc-hairline-strong); }
+  .svc li { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1.6fr) minmax(7.5rem, 0.8fr); gap: 6px var(--sc-5); padding: var(--sc-5) 0; border-bottom: 1px solid var(--sc-hairline); align-items: baseline; }
+  .svc h3 { margin: 0; font-size: var(--sc-t-lg); font-weight: 500; letter-spacing: var(--sc-track-snug); line-height: 1.3; }
+  .svc li p { margin: 0; color: var(--sc-ink-soft); font-size: var(--sc-t-sm); line-height: 1.55; }
+  .svc .price { font-size: var(--sc-t-sm); text-align: right; line-height: 1.5; }
+  .svc .price b { display: block; font-weight: 500; color: var(--sc-accent); }
+  .svc .price span { color: var(--sc-ink-soft); }
+  .svc__foot { margin-top: var(--sc-6); display: flex; flex-wrap: wrap; gap: var(--sc-4); align-items: center; color: var(--sc-ink-soft); font-size: var(--sc-t-sm); }
+
+  /* ------------------------------------------------ act 3 the peak -- */
+  .peak__stage { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--sc-7); align-items: center; padding: calc(var(--bar-h) + var(--sc-5)) var(--sc-gutter) var(--sc-6); max-width: calc(var(--sc-maxw) + 2 * var(--sc-gutter)); margin-inline: auto; }
+  .peak__copy > * + * { margin-top: var(--sc-5); }
+  .peak__copy h2 { font-size: var(--sc-t-2xl); line-height: 1.04; letter-spacing: -0.025em; }
+  .peak__state { position: relative; height: 1.6em; font-size: var(--sc-t-lg); }
+  .peak__state span { position: absolute; left: 0; top: 0; white-space: nowrap; }
+  .peak__state .on { color: var(--sc-accent); }
+  .peak__frame { position: relative; margin: 0; padding: 10px; background: var(--mat); border-radius: var(--sc-r-md); box-shadow: var(--sc-e3), var(--sc-edge); }
+  .peak__canvas { display: none; width: 100%; height: auto; aspect-ratio: 478 / 298; border-radius: var(--sc-r-sm); background: #2a2223; }
+  .peak__static { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 10px; }
+  .peak__static figure { margin: 0; }
+  .peak__static img { width: 100%; height: auto; border-radius: var(--sc-r-sm); }
+  .peak__static figcaption { font-size: var(--sc-t-xs); color: var(--sc-ink-soft); padding-top: 6px; }
+  .js-sig .peak__canvas { display: block; }
+  .js-sig .peak__static { display: none; }
+  .peak__note { margin: var(--sc-3) 0 0; font-size: var(--sc-t-xs); color: var(--sc-ink-soft); }
+
+  /* ------------------------------------------- act 4 the collection -- */
+  .col__stage { display: flex; align-items: center; padding-top: var(--bar-h); }
+  .rail { gap: clamp(1.25rem, 3vw, 3rem); padding-inline: var(--sc-gutter); align-items: flex-start; }
+  .obj { flex: none; width: auto; --oh: min(52svh, 30rem); }
+  .obj__img { display: block; height: var(--oh); width: auto; aspect-ratio: var(--ar); padding: 8px; background: var(--mat); border-radius: var(--sc-r-md); box-shadow: var(--sc-e2), var(--sc-edge); border: 0; cursor: pointer; color: var(--sc-ink); position: relative; }
+  .obj__img img { width: 100%; height: 100%; object-fit: cover; border-radius: var(--sc-r-sm); max-width: none; }
+  .obj__img .play { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: 56px; height: 56px; border-radius: 50%; background: color-mix(in oklab, var(--sc-canvas) 70%, transparent); display: grid; place-items: center; }
+  .obj h3 { margin: var(--sc-4) 0 var(--sc-2); font-size: var(--sc-t-lg); font-weight: 500; letter-spacing: var(--sc-track-snug); }
+  .obj .lbl { max-width: 22rem; font-size: var(--sc-t-xs); }
+  .obj .lbl dd { font-size: var(--sc-t-sm); }
+  .rail__lead, .rail__note { flex: none; width: min(24rem, 78vw); align-self: center; }
+  .rail__lead > * + *, .rail__note > * + * { margin-top: var(--sc-4); }
+  .rail__note a { color: var(--sc-ink); }
+  @media (prefers-reduced-motion: no-preference) {
+    .js .obj { opacity: clamp(0.55, calc(var(--sc-p, 0) * 10 - var(--i) + 2.2), 1); }
+  }
+
+  /* ------------------------------------------------ act 5 the room -- */
+  .room { padding: var(--sc-7) var(--sc-gutter) var(--sc-section); }
+  .room__in { max-width: var(--sc-maxw); margin-inline: auto; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--sc-8); align-items: end; }
+  .room__copy > * + * { margin-top: var(--sc-4); }
+  .room__copy h2 { font-size: var(--sc-t-2xl); line-height: 1.05; }
+  .room__pics { position: relative; }
+  .room__big { margin: 0; width: 70%; margin-left: auto; }
+  .room__big img, .room__small img { width: 100%; height: auto; border-radius: var(--sc-r-md); }
+  .room__small { margin: 0; position: absolute; left: 0; bottom: 10%; width: 38%; padding: 8px; background: var(--mat); border-radius: var(--sc-r-md); box-shadow: var(--sc-e3); }
+  .room figcaption { font-size: var(--sc-t-xs); color: var(--sc-ink-soft); padding-top: 8px; }
+
+  /* ----------------------------------------------- act 6 the plate -- */
+  .plate { padding: var(--sc-section) var(--sc-gutter) var(--sc-7); border-top: 1px solid var(--sc-hairline); }
+  .plate__in { max-width: var(--sc-maxw); margin-inline: auto; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--sc-8); }
+  .plate h2 { font-size: var(--sc-t-2xl); line-height: 1.04; }
+  .plate__card > * + * { margin-top: var(--sc-6); }
+  .plate .lbl { font-size: var(--sc-t-base); gap: 10px 24px; }
+  .plate .lbl a { color: var(--sc-ink); }
+  .plate__acts { display: flex; flex-wrap: wrap; gap: var(--sc-3); }
+  .ghost { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: var(--sc-r-pill); border: 1px solid var(--sc-hairline-strong); color: var(--sc-ink); text-decoration: none; font-size: var(--sc-t-sm); transition: border-color var(--sc-d-fast) var(--sc-ease-out), transform var(--sc-d-fast) var(--sc-ease-out); }
+  @media (hover: hover) and (pointer: fine) { .ghost:hover { border-color: var(--sc-accent); } }
+  .ghost:active { transform: scale(0.97); }
+  .map { display: block; position: relative; border-radius: var(--sc-r-md); overflow: hidden; box-shadow: var(--sc-e2); }
+  .map img { width: 100%; height: auto; }
+  .map span { position: absolute; right: 12px; bottom: 12px; background: var(--sc-canvas); color: var(--sc-ink); font-size: var(--sc-t-xs); padding: 8px 12px; border-radius: var(--sc-r-pill); }
+  .reads { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--sc-hairline); }
+  .reads li { border-bottom: 1px solid var(--sc-hairline); }
+  .reads a { display: grid; grid-template-columns: 1fr auto; gap: var(--sc-4); padding: var(--sc-4) 0; text-decoration: none; color: var(--sc-ink); }
+  .reads small { color: var(--sc-ink-soft); font-size: var(--sc-t-xs); white-space: nowrap; }
+  .foot { max-width: var(--sc-maxw); margin: var(--sc-8) auto 0; display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--sc-3); font-size: var(--sc-t-xs); color: var(--sc-ink-soft); }
+
+  /* ----------------------------------------------------- video box -- */
+  #video-box { padding: 0; border: 0; background: transparent; max-width: calc(100vw - 32px); }
+  #video-box::backdrop { background: rgba(10, 9, 9, .88); }
+  #video-box video { display: block; max-width: calc(100vw - 32px); max-height: calc(100vh - 100px); width: auto; height: auto; border-radius: var(--sc-r-md); background: #000; }
+  #video-close { position: absolute; top: -48px; right: 0; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--sc-hairline-strong); background: var(--sc-canvas); color: var(--sc-ink); font-size: 22px; cursor: pointer; }
+
+  /* --------------------------------------------------------- phones -- */
+  @media (max-width: 1023px) {
+    .hero__grid, .svc__in, .room__in, .plate__in { grid-template-columns: minmax(0, 1fr); gap: var(--sc-7); }
+    .peak__stage { grid-template-columns: minmax(0, 1fr); gap: var(--sc-5); align-content: center; height: 100%; }
+    .idx ol { justify-content: flex-start; }
+  }
+  @media (max-width: 700px) {
+    :root { --bar-h: 58px; }
+    .bar { gap: var(--sc-3); }
+    .bar__mark img { height: 28px; }
+    .btn { padding: 0 16px; }
+    .hero { align-items: flex-start; padding-bottom: var(--sc-6); }
+    .hero h1 { font-size: var(--sc-t-2xl); }
+    .hero__copy > * + * { margin-top: var(--sc-5); }
+    .scene { max-height: none; aspect-ratio: 1 / 0.92; }
+    .svc li { grid-template-columns: minmax(0, 1fr) auto; }
+    .svc li p { grid-column: 1 / -1; grid-row: 2; }
+    .svc h3 { font-size: var(--sc-t-base); }
+    .peak__copy h2 { font-size: var(--sc-t-xl); }
+    .peak__copy .lbl { font-size: var(--sc-t-xs); }
+    .peak__copy > * + * { margin-top: var(--sc-3); }
+    .obj { --oh: min(46svh, 22rem); }
+    .room__big { width: 84%; }
+    .room__small { position: relative; width: 62%; margin-top: -18%; bottom: auto; }
+  }
 </style>
 </head>
 <body>
-<div style="font-family: 'Be Vietnam Pro', sans-serif; color: #F3EEEB; background: #131112; min-height: 100vh">
+<a class="skip" href="#main">Bỏ qua mục lục</a>
+<span data-sc-progress></span>
+<div class="sc-grain" aria-hidden="true"></div>
 
-<header style="max-width: 1320px; margin: 0 auto; padding: 24px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; border-bottom: 1px solid #2E2A2B">
-<a href="#top" aria-label="LIIU Beauty – Trang chủ" style="display: flex; align-items: center"><img src="images/logo.png" alt="LIIU Beauty" style="height: 60px; width: auto; display: block"></a>
-<nav style="display: flex; flex-wrap: wrap; gap: 10px 28px; font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase">
-<a href="#dich-vu" style="text-decoration: none">Dịch vụ</a>
-<a href="#khong-gian" style="text-decoration: none">Không gian</a>
-<a href="#album" style="text-decoration: none">Album</a>
-<a href="#video" style="text-decoration: none">Video</a>
-<a href="#tin-tuc" style="text-decoration: none">Bài viết</a>
-<a href="#lien-he" style="text-decoration: none">Liên hệ</a>
-</nav>
-<a href="https://calendar.app.google/KLJ7TQnn7QG9tqvp9" target="_blank" rel="noopener" style="border: 1px solid #F48FA4; color: #F48FA4; text-decoration: none; padding: 12px 22px; font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase">Đặt lịch online</a>
+<header class="bar">
+  <a class="bar__mark" href="#nguoi-lam" aria-label="LIIU Beauty, về đầu trang"><img src="images/logo.png" alt="LIIU Beauty" width="578" height="376"></a>
+  <nav class="idx" aria-label="Mục lục">
+    <ol>
+      <li><a href="#nguoi-lam">Người làm</a></li>
+      <li><a href="#dich-vu">Dịch vụ</a></li>
+      <li><a href="#chan-may">Chân mày</a></li>
+      <li><a href="#bo-suu-tap">Bộ sưu tập</a></li>
+      <li><a href="#khong-gian">Không gian</a></li>
+      <li><a href="#lien-he">Liên hệ</a></li>
+    </ol>
+  </nav>
+  <a class="btn" href="https://calendar.app.google/KLJ7TQnn7QG9tqvp9" target="_blank" rel="noopener">Đặt lịch</a>
 </header>
 
-<section id="top" style="max-width: 1320px; margin: 0 auto; padding: 80px 24px 64px; display: flex; flex-direction: column; gap: 40px">
-<h1 style="margin: 0; font-weight: 300; font-size: clamp(52px, 9vw, 136px); line-height: 0.98; letter-spacing: -0.03em">Đẹp tự nhiên.<br><span style="font-weight: 700; color: #F48FA4">Tinh tế từng nét.</span></h1>
-<div style="display: flex; flex-wrap: wrap; gap: 32px; justify-content: space-between; align-items: end">
-<p style="margin: 0; font-size: 18px; line-height: 1.7; color: #B9AFAB; max-width: 520px">LIIU Beauty – phun xăm thẩm mỹ chân mày, môi, nối mi và xóa xăm tại Lê Văn Sỹ, phường Nhiêu Lộc. Mỗi khách hàng được tư vấn dáng riêng, phù hợp với khuôn mặt và phong cách.</p>
-<a href="https://calendar.app.google/KLJ7TQnn7QG9tqvp9" target="_blank" rel="noopener" style="background: #F48FA4; color: #131112; text-decoration: none; padding: 18px 34px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; font-size: 14px">Đặt lịch online</a>
-</div>
-</section>
-<section style="max-width: 1320px; margin: 0 auto; padding: 0 24px 112px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 56px; align-items: center">
-<img src="images/trang-linh.jpg" alt="Chủ tiệm LIIU Beauty" style="width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 20%; display: block; background: #241F20">
-<div style="display: flex; flex-direction: column; gap: 24px">
-<p style="margin: 0; font-size: 13px; letter-spacing: 0.24em; text-transform: uppercase; color: #F48FA4">Người sáng lập</p>
-<h2 style="margin: 0; font-size: clamp(36px, 4vw, 60px); font-weight: 500; letter-spacing: -0.02em; line-height: 1.08">Trang Linh</h2>
-<p style="margin: 0; font-size: 18px; line-height: 1.75; color: #B9AFAB; max-width: 520px">Chị Trang Linh đã có 2 năm theo nghề phun xăm thẩm mỹ, hoàn thành nhiều khóa đào tạo chuyên sâu và từng tham dự kỳ thi quốc tế tại Thái Lan. Thế mạnh của chị là chân mày sợi tả thực và xăm môi, những kỹ thuật cần tay nghề tỉ mỉ để giữ nét tự nhiên.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 32px">
-<div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 36px; font-weight: 700; color: #F48FA4">2 năm</span><span style="font-size: 14px; color: #B9AFAB">kinh nghiệm</span></div>
-<div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 36px; font-weight: 700; color: #F48FA4">Thái Lan</span><span style="font-size: 14px; color: #B9AFAB">tham dự kỳ thi quốc tế</span></div>
-</div>
-<a href="https://calendar.app.google/KLJ7TQnn7QG9tqvp9" target="_blank" rel="noopener" style="align-self: flex-start; border-bottom: 1px solid #F48FA4; color: #F48FA4; text-decoration: none; padding-bottom: 6px; font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase">Đặt lịch với chuyên viên →</a>
-</div>
-</section>
+<main id="main">
 
-<section id="thanh-tuu" style="max-width: 1320px; margin: 0 auto; padding: 0 24px 112px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 56px; align-items: center">
-<div style="display: flex; flex-direction: column; gap: 28px">
-<p style="margin: 0; font-size: 13px; letter-spacing: 0.24em; text-transform: uppercase; color: #F48FA4">Hành trình &amp; thành tựu</p>
-<h2 style="margin: 0; font-size: clamp(32px, 3.6vw, 52px); font-weight: 500; letter-spacing: -0.02em; line-height: 1.1">Đào tạo bài bản, cọ xát quốc tế</h2>
-<p style="margin: 0; font-size: 17px; line-height: 1.75; color: #B9AFAB">Chị Trang Linh tốt nghiệp tại Tú Nguyễn Academy, dưới sự dẫn dắt của thầy Tú Nguyễn và cô Nguyễn Kim Yến. Năm 2025, chị sang Bangkok tham dự WULOP Thailand &amp; Grand PMU Asia để giao lưu, học hỏi cùng các nghệ nhân phun xăm châu Á.</p>
-<div style="display: flex; flex-direction: column">
-<div style="display: flex; gap: 20px; padding: 20px 0; border-top: 1px solid #2E2A2B"><span style="font-size: 14px; color: #F48FA4; min-width: 88px">Chứng chỉ</span><span style="line-height: 1.6">Tốt nghiệp khóa chân mày sợi tả thực tại Tú Nguyễn Academy</span></div>
-<div style="display: flex; gap: 20px; padding: 20px 0; border-top: 1px solid #2E2A2B"><span style="font-size: 14px; color: #F48FA4; min-width: 88px">Chứng chỉ</span><span style="line-height: 1.6">Hoàn thành khóa nâng cao Bylips – Pen (xăm môi), do Master Nguyễn Kim Yến cấp</span></div>
-<div style="display: flex; gap: 20px; padding: 20px 0; border-top: 1px solid #2E2A2B"><span style="font-size: 14px; color: #F48FA4; min-width: 88px">06/2025</span><span style="line-height: 1.6">Tham dự WULOP Thailand &amp; Grand PMU Asia 2025 tại Bangkok, <a href="https://www.facebook.com/1836256361/videos/a.10222419063145501/1899917097524569" style="color: #F48FA4">xem video</a></span></div>
-<div style="display: flex; gap: 20px; padding: 20px 0; border-top: 1px solid #2E2A2B; border-bottom: 1px solid #2E2A2B"><span style="font-size: 14px; color: #F48FA4; min-width: 88px">2 năm</span><span style="line-height: 1.6">Kinh nghiệm chuyên sâu về chân mày sợi tả thực và xăm môi</span></div>
-</div>
-</div>
-<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
-<figure style="margin: 0; grid-column: 1 / -1; display: flex; flex-direction: column; gap: 10px">
-<img src="images/tot-nghiep.jpg" alt="Chị Trang Linh nhận chứng chỉ cùng thầy Tú Nguyễn và cô Nguyễn Kim Yến" style="width: 100%; aspect-ratio: 1290 / 894; object-fit: cover; display: block; background: #241F20">
-<figcaption style="font-size: 13px; color: #8C8280">Lễ tốt nghiệp cùng thầy Tú Nguyễn và cô Nguyễn Kim Yến</figcaption>
-</figure>
-<figure style="margin: 0; display: flex; flex-direction: column; gap: 10px">
-<img src="images/chung-chi-bylips.jpg" alt="Chị Trang Linh với chứng chỉ Bylips – Pen của Tú Nguyễn Academy" style="width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: center 70%; display: block; background: #241F20">
-<figcaption style="font-size: 13px; color: #8C8280">Chứng chỉ Bylips – Pen</figcaption>
-</figure>
-<a href="https://www.facebook.com/1836256361/videos/a.10222419063145501/1899917097524569" aria-label="Xem video chị Trang Linh tại WULOP Thailand 2025 trên Facebook" style="display: flex; flex-direction: column; gap: 10px; color: #8C8280; text-decoration: none; font-size: 13px">
-<span style="position: relative; display: block; aspect-ratio: 3 / 4; overflow: hidden; background: #241F20">
-<img src="images/wulop-thailand.jpg" alt="Chị Trang Linh trên sân khấu WULOP Thailand &amp; Grand PMU Asia 2025" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 60%; display: block">
-<svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#F3EEEB" stroke-width="1.4" aria-hidden="true" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%)"><circle cx="12" cy="12" r="10"></circle><path d="M10 8.5l5 3.5-5 3.5z"></path></svg>
-</span>
-<span>WULOP Thailand 2025 – xem video</span>
-</a>
-</div>
-</section>
+  <!-- 1 · NGƯỜI LÀM: parallax, ba lớp ảnh thật lệch nhịp -->
+  <section id="nguoi-lam" class="hero" data-sc-act="flow">
+    <div class="hero__grid">
+      <div class="hero__copy">
+        <h1 class="sc-display">Đẹp tự nhiên.<br><em>Tinh tế từng nét.</em></h1>
+        <dl class="lbl lbl--rule">
+          <dt>Tên</dt><dd>Nguyễn Doãn Trang Linh</dd>
+          <dt>Loại</dt><dd>Chuyên viên phun xăm thẩm mỹ, chủ tiệm LIIU Beauty</dd>
+          <dt>Chi tiết</dt><dd>2 năm theo nghề. Thế mạnh: chân mày sợi tả thực và xăm môi.</dd>
+        </dl>
+        <a class="btn" href="https://calendar.app.google/KLJ7TQnn7QG9tqvp9" target="_blank" rel="noopener">Đặt lịch</a>
+      </div>
+      <div class="scene" id="scene">
+        <div class="plane plane--far" data-sc-parallax="-1.4"><div class="pt"><img src="images/khong-gian-lam-viec.jpg" alt="" width="1200" height="1600"></div></div>
+        <div class="plane plane--mid" data-sc-parallax="-0.5"><div class="pt"><img src="images/trang-linh-lam-viec.jpg" alt="Chị Trang Linh đang phun mày cho khách tại tiệm" width="1200" height="1106"></div></div>
+        <div class="plane plane--near" data-sc-parallax="0.9"><div class="pt"><img src="images/trang-linh.jpg" alt="Chân dung chị Trang Linh" width="607" height="911"></div></div>
+        <p class="scene__cap">453/58 Lê Văn Sỹ, P. Nhiêu Lộc, TP.HCM</p>
+      </div>
+    </div>
+  </section>
 
-<section id="dich-vu" style="max-width: 1320px; margin: 0 auto; padding: 0 24px 112px; display: flex; flex-direction: column">
-<p style="margin: 0 0 32px; font-size: 13px; letter-spacing: 0.24em; text-transform: uppercase; color: #F48FA4">Dịch vụ</p>
+  <!-- 2 · DỊCH VỤ: flow + in, yên tĩnh trước đỉnh -->
+  <section id="dich-vu" class="svc">
+    <div class="svc__in">
+      <div class="svc__head" data-sc-in>
+        <h2 class="sc-display sc-display--md">Bảy dịch vụ</h2>
+        <p class="sc-body">Mỗi khách được tư vấn dáng riêng, phù hợp với khuôn mặt và phong cách.</p>
+      </div>
+      <div>
+        <ol data-sc-stagger="50">
+          <li data-sc-in><h3>Phun mày ombre</h3><p>Dáng mày theo tỉ lệ gương mặt, hiệu ứng phấn mềm, tan viền tự nhiên.</p><div class="price"><b>Liên hệ</b></div></li>
+          <li data-sc-in><h3>Chân mày sợi tả thực</h3><p>Kỹ thuật hairstroke: từng sợi mày mảnh, đều, khó phân biệt với mày thật.</p><div class="price"><b>Liên hệ</b><span>Khoảng 2,5 tiếng</span></div></li>
+          <li data-sc-in><h3>Xăm môi</h3><p>Phun môi Bylips: lên màu đều, tươi tắn mà không lòe loẹt.</p><div class="price"><b>Liên hệ</b><span>Khoảng 2 tiếng</span></div></li>
+          <li data-sc-in><h3>Khử thâm môi</h3><p>Làm sáng vùng môi thâm, tạo nền đều màu trước khi phun.</p><div class="price"><b>Liên hệ</b></div></li>
+          <li data-sc-in><h3>Xóa xăm &amp; xóa chân mày cũ</h3><p>Xóa dần mày cũ bị lỗi màu, sai dáng hoặc hình xăm không còn ưng ý, qua từng lần xóa.</p><div class="price"><b>Liên hệ</b></div></li>
+          <li data-sc-in><h3>Nối mi</h3><p>Mi classic, mi volume 2D – 8D và mi thiết kế (Katun, Anime, sole).</p><div class="price"><b>Classic: 250.000đ</b><span>Loại khác: Liên hệ</span></div></li>
+          <li data-sc-in><h3>Uốn mi</h3><p>Mi cong tự nhiên, giữ nếp lâu, không cần kẹp mỗi sáng.</p><div class="price"><b>Liên hệ</b></div></li>
+        </ol>
+        <div class="svc__foot" data-sc-in>
+          <a class="btn" href="https://calendar.app.google/KLJ7TQnn7QG9tqvp9" target="_blank" rel="noopener">Đặt lịch</a>
+          <span>hoặc gọi, nhắn Zalo <a href="tel:0983325949">098 332 59 49</a></span>
+        </div>
+      </div>
+    </div>
+  </section>
 
-<div style="display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: baseline; padding: 18px 0; border-top: 1px solid #2E2A2B">
-<span style="font-size: 13px; color: #8C8280; width: 32px">01</span>
-<h3 style="margin: 0; font-size: clamp(18px, 2vw, 26px); font-weight: 500; letter-spacing: -0.01em; flex: 1 1 240px">Phun mày ombre</h3>
-<p style="margin: 0; color: #B9AFAB; font-size: 15px; line-height: 1.55; flex: 1 1 320px; max-width: 440px">Dáng mày theo tỉ lệ gương mặt, hiệu ứng phấn mềm, tan viền tự nhiên.</p>
-<div style="display: flex; flex-direction: column; gap: 4px; align-items: flex-start; min-width: 120px">
-<span style="font-size: 14px; color: #F48FA4">Giá: Liên hệ</span>
+  <!-- 3 · CHÂN MÀY (ĐỈNH): pin + sợi mày lộ ảnh -->
+  <section id="chan-may" data-sc-act="pin" data-sc-span="3">
+    <div data-sc-stage>
+      <div class="peak__stage">
+        <div class="peak__copy">
+          <h2 class="sc-display">Chân mày sợi tả thực</h2>
+          <dl class="lbl lbl--rule">
+            <dt>Loại</dt><dd>Kết quả của khách tại tiệm</dd>
+            <dt>Kỹ thuật</dt><dd>Hairstroke, từng sợi mảnh và đều</dd>
+            <dt>Thời gian</dt><dd>Khoảng 2,5 tiếng</dd>
+            <dt>Giá</dt><dd>Liên hệ</dd>
+          </dl>
+          <p class="peak__state" aria-hidden="true">
+            <span data-sc-cue="0 0.22 0">Trước</span>
+            <span data-sc-cue="0.18 0.9">Từng sợi một</span>
+            <span class="on" data-sc-cue="0.86 1 0.4 0">Sau</span>
+          </p>
+        </div>
+        <div>
+          <figure class="peak__frame">
+            <canvas class="peak__canvas" id="sig" width="956" height="596" role="img" aria-label="Chân mày của khách trước khi làm, chuyển dần sang sau khi làm chân mày sợi tả thực"></canvas>
+            <div class="peak__static">
+              <figure><img src="images/v7/chan-may-truoc.jpg" alt="Chân mày của khách trước khi làm" width="478" height="298"><figcaption>Trước</figcaption></figure>
+              <figure><img src="images/v7/chan-may-sau.jpg" alt="Chân mày của khách sau khi làm chân mày sợi tả thực" width="478" height="298"><figcaption>Sau</figcaption></figure>
+            </div>
+          </figure>
+          <p class="peak__note">Ảnh thật của khách. Nét vẽ chỉ là hiệu ứng chuyển cảnh; ảnh “sau” giữ nguyên, không chỉnh sửa.</p>
+        </div>
+      </div>
+    </div>
+  </section>
 
-<a href="https://calendar.app.google/KLJ7TQnn7QG9tqvp9" target="_blank" rel="noopener" style="font-size: 13px; color: #F3EEEB; text-decoration: underline; text-underline-offset: 3px">Đặt lịch</a>
-</div>
-</div>
+  <!-- 4 · BỘ SƯU TẬP: pan -->
+  <section id="bo-suu-tap" data-sc-act="pan" data-sc-span="4.2">
+    <div data-sc-stage class="col__stage">
+      <div class="rail" data-sc-pan="0.02">
+        <div class="rail__lead">
+          <h2 class="sc-display sc-display--md">Bộ sưu tập</h2>
+          <p class="sc-body">Kết quả thật của khách tại LIIU, và những chứng nhận của chị Trang Linh.</p>
+        </div>
+        <article class="obj" style="--i:1">
+          <figure class="obj__img" style="--ar:478/600;margin:0"><img src="images/album-xam-moi.jpg" alt="Môi của khách trước (trên) và sau (dưới) khi xăm môi" width="478" height="600" loading="lazy"></figure>
+          <h3>Xăm môi</h3>
+          <dl class="lbl"><dt>Loại</dt><dd>Kết quả. Trên: trước, dưới: sau</dd><dt>Chi tiết</dt><dd>Phun môi Bylips, khoảng 2 tiếng</dd></dl>
+        </article>
+        <article class="obj" style="--i:2">
+          <figure class="obj__img" style="--ar:478/600;margin:0"><img src="images/album-xoa-chan-may.jpg" alt="Chân mày cũ trước khi xóa và sau 1 tháng" width="478" height="600" loading="lazy"></figure>
+          <h3>Xóa mày cũ</h3>
+          <dl class="lbl"><dt>Loại</dt><dd>Kết quả. Trước xóa và sau 1 tháng</dd><dt>Chi tiết</dt><dd>Xóa dần qua từng lần</dd></dl>
+        </article>
+        <article class="obj" style="--i:3">
+          <figure class="obj__img" style="--ar:598/600;margin:0"><img src="images/album-noi-mi.jpg" alt="Bốn kiểu mi nối tại tiệm" width="598" height="600" loading="lazy"></figure>
+          <h3>Nối mi</h3>
+          <dl class="lbl"><dt>Loại</dt><dd>Kết quả</dd><dt>Chi tiết</dt><dd>Classic 250.000đ. Volume, thiết kế: liên hệ</dd></dl>
+        </article>
+        <article class="obj" style="--i:4">
+          <button type="button" class="obj__img" style="--ar:9/16" data-video="videos/noi-mi-ket-qua.mp4" aria-label="Phát video: kết quả nối mi"><img src="images/video-noi-mi-ket-qua.jpg" alt="" width="720" height="1280" loading="lazy"><span class="play" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 7l8 5-8 5z"/></svg></span></button>
+          <h3>Video nối mi</h3>
+          <dl class="lbl"><dt>Loại</dt><dd>Video, khoảng 10 giây</dd><dt>Chi tiết</dt><dd>Bấm vào ảnh để xem</dd></dl>
+        </article>
+        <article class="obj" style="--i:5">
+          <figure class="obj__img" style="--ar:1200/831;margin:0"><img src="images/tot-nghiep.jpg" alt="Chị Trang Linh nhận chứng chỉ cùng thầy Tú Nguyễn và cô Nguyễn Kim Yến" width="1200" height="831" loading="lazy"></figure>
+          <h3>Tốt nghiệp</h3>
+          <dl class="lbl"><dt>Loại</dt><dd>Chứng nhận</dd><dt>Chi tiết</dt><dd>Chân mày sợi tả thực, Tú Nguyễn Academy</dd></dl>
+        </article>
+        <article class="obj" style="--i:6">
+          <figure class="obj__img" style="--ar:1200/1596;margin:0"><img src="images/chung-chi-bylips.jpg" alt="Chị Trang Linh với chứng chỉ Bylips – Pen" width="1200" height="1596" loading="lazy"></figure>
+          <h3>Bylips – Pen</h3>
+          <dl class="lbl"><dt>Loại</dt><dd>Chứng nhận</dd><dt>Chi tiết</dt><dd>Khóa nâng cao xăm môi, Master Nguyễn Kim Yến cấp</dd></dl>
+        </article>
+        <article class="obj" style="--i:7">
+          <a class="obj__img" style="--ar:336/600" href="https://www.facebook.com/1836256361/videos/a.10222419063145501/1899917097524569" aria-label="Xem video chị Trang Linh tại WULOP Thailand 2025 trên Facebook"><img src="images/wulop-thailand.jpg" alt="" width="336" height="600" loading="lazy"><span class="play" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 7l8 5-8 5z"/></svg></span></a>
+          <h3>WULOP 2025</h3>
+          <dl class="lbl"><dt>Loại</dt><dd>Sự kiện, 06/2025</dd><dt>Chi tiết</dt><dd>Tham dự WULOP Thailand &amp; Grand PMU Asia tại Bangkok</dd></dl>
+        </article>
+        <div class="rail__note">
+          <p class="sc-body">Thêm video chân mày và xăm môi trên Facebook của chị Linh:</p>
+          <p><a href="https://www.facebook.com/1836256361/videos/a.10222419063145501/1649634062581182">Video chân mày sợi tả thực</a><br><a href="https://www.facebook.com/1836256361/videos/a.10222419063145501/24187854447520818">Video xăm môi</a></p>
+          <p class="sc-body">Ảnh mới nhất: <a href="https://www.facebook.com/profile.php?id=61583358686761&amp;sk=photos">Facebook</a> · <a href="https://www.instagram.com/liiubeauty.realisticbrows">Instagram</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
 
-<div style="display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: baseline; padding: 18px 0; border-top: 1px solid #2E2A2B">
-<span style="font-size: 13px; color: #8C8280; width: 32px">02</span>
-<h3 style="margin: 0; font-size: clamp(18px, 2vw, 26px); font-weight: 500; letter-spacing: -0.01em; flex: 1 1 240px">Chân mày sợi tả thực</h3>
-<p style="margin: 0; color: #B9AFAB; font-size: 15px; line-height: 1.55; flex: 1 1 320px; max-width: 440px">Kỹ thuật hairstroke: từng sợi mày mảnh, đều, khó phân biệt với mày thật. Thế mạnh của chị Trang Linh.</p>
-<div style="display: flex; flex-direction: column; gap: 4px; align-items: flex-start; min-width: 120px">
-<span style="font-size: 14px; color: #F48FA4">Giá: Liên hệ</span>
-<span style="font-size: 12px; color: #8C8280">Khoảng 2,5 tiếng</span>
-<a href="https://calendar.app.google/KLJ7TQnn7QG9tqvp9" target="_blank" rel="noopener" style="font-size: 13px; color: #F3EEEB; text-decoration: underline; text-underline-offset: 3px">Đặt lịch</a>
-</div>
-</div>
+  <!-- 5 · KHÔNG GIAN: reveal lớn -->
+  <section id="khong-gian" class="room" data-sc-act="flow">
+    <div class="room__in">
+      <div class="room__copy" data-sc-in>
+        <h2 class="sc-display">Sạch sẽ, riêng tư, thoải mái</h2>
+        <p class="sc-body">Phòng làm sáng sủa, dụng cụ được bọc màng bảo vệ, có khu vực chờ riêng để bạn thư giãn.</p>
+      </div>
+      <div class="room__pics">
+        <figure class="room__big" data-sc-reveal="up" data-sc-reveal-at="0.12 0.48">
+          <img src="images/khong-gian-cho.jpg" alt="Khu vực chờ của tiệm LIIU Beauty" width="1200" height="1600" loading="lazy">
+          <figcaption>Khu vực chờ</figcaption>
+        </figure>
+        <figure class="room__small" data-sc-in>
+          <img src="images/khong-gian-lam-viec.jpg" alt="Giường và dụng cụ phun xăm tại tiệm" width="1200" height="1600" loading="lazy">
+          <figcaption>Khu vực làm dịch vụ</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
 
-<div style="display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: baseline; padding: 18px 0; border-top: 1px solid #2E2A2B">
-<span style="font-size: 13px; color: #8C8280; width: 32px">03</span>
-<h3 style="margin: 0; font-size: clamp(18px, 2vw, 26px); font-weight: 500; letter-spacing: -0.01em; flex: 1 1 240px">Xăm môi</h3>
-<p style="margin: 0; color: #B9AFAB; font-size: 15px; line-height: 1.55; flex: 1 1 320px; max-width: 440px">Phun môi Bylips: lên màu đều, tươi tắn mà không lòe loẹt.</p>
-<div style="display: flex; flex-direction: column; gap: 4px; align-items: flex-start; min-width: 120px">
-<span style="font-size: 14px; color: #F48FA4">Giá: Liên hệ</span>
-<span style="font-size: 12px; color: #8C8280">Khoảng 2 tiếng</span>
-<a href="https://calendar.app.google/KLJ7TQnn7QG9tqvp9" target="_blank" rel="noopener" style="font-size: 13px; color: #F3EEEB; text-decoration: underline; text-underline-offset: 3px">Đặt lịch</a>
-</div>
-</div>
+  <!-- 6 · LIÊN HỆ: tấm nhãn đặt lịch, đứng yên -->
+  <section id="lien-he" class="plate">
+    <div class="plate__in">
+      <div class="plate__card" data-sc-in>
+        <h2 class="sc-display">Hẹn một buổi với chị Linh</h2>
+        <dl class="lbl lbl--rule">
+          <dt>Địa chỉ</dt><dd>453/58 Lê Văn Sỹ, P. Nhiêu Lộc, TP.HCM</dd>
+          <dt>Điện thoại, Zalo</dt><dd><a href="tel:0983325949">098 332 59 49</a></dd>
+          <dt>Email</dt><dd><a href="mailto:liiubeauty.realisticbrows@gmail.com" style="overflow-wrap:anywhere">liiubeauty.realisticbrows@gmail.com</a></dd>
+          <dt>Giờ mở cửa</dt><dd>09:00 – 18:00, Thứ 2 – Chủ nhật</dd>
+        </dl>
+        <div class="plate__acts">
+          <a class="btn" href="https://calendar.app.google/KLJ7TQnn7QG9tqvp9" target="_blank" rel="noopener">Đặt lịch</a>
+          <a class="ghost" href="tel:0983325949">Gọi ngay</a>
+          <a class="ghost" href="https://zalo.me/0983325949">Nhắn Zalo</a>
+          <a class="ghost" href="https://www.facebook.com/profile.php?id=61583358686761">Facebook</a>
+          <a class="ghost" href="https://www.instagram.com/liiubeauty.realisticbrows">Instagram</a>
+        </div>
+      </div>
+      <div class="plate__side" data-sc-in>
+        <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=LIIU+Beauty+453%2F58+L%C3%AA+V%C4%83n+S%E1%BB%B9" aria-label="Mở bản đồ chỉ đường tới LIIU Beauty trên Google Maps">
+          <img src="images/ban-do.jpg" alt="Bản đồ vị trí LIIU Beauty, hẻm 453 Lê Văn Sỹ" width="1028" height="560" loading="lazy">
+          <span>Chỉ đường</span>
+        </a>
+        <ul class="reads" style="margin-top:var(--sc-6)">
+          <li><a href="bai-viet/phun-may-giu-duoc-bao-lau.html"><span>Phun mày giữ được bao lâu và cách chăm sóc</span><small>4 phút đọc</small></a></li>
+          <li><a href="bai-viet/kieng-gi-sau-phun-moi.html"><span>Những điều cần tránh trong 7 ngày đầu sau phun môi</span><small>4 phút đọc</small></a></li>
+        </ul>
+      </div>
+    </div>
+    <footer class="foot"><span>© LIIU Beauty</span><span>453/58 Lê Văn Sỹ, P. Nhiêu Lộc, TP.HCM · 098 332 59 49 · 09:00 – 18:00 mỗi ngày</span></footer>
+  </section>
 
-<div style="display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: baseline; padding: 18px 0; border-top: 1px solid #2E2A2B">
-<span style="font-size: 13px; color: #8C8280; width: 32px">04</span>
-<h3 style="margin: 0; font-size: clamp(18px, 2vw, 26px); font-weight: 500; letter-spacing: -0.01em; flex: 1 1 240px">Khử thâm môi</h3>
-<p style="margin: 0; color: #B9AFAB; font-size: 15px; line-height: 1.55; flex: 1 1 320px; max-width: 440px">Làm sáng vùng môi thâm, tạo nền đều màu trước khi phun.</p>
-<div style="display: flex; flex-direction: column; gap: 4px; align-items: flex-start; min-width: 120px">
-<span style="font-size: 14px; color: #F48FA4">Giá: Liên hệ</span>
+</main>
 
-<a href="https://calendar.app.google/KLJ7TQnn7QG9tqvp9" target="_blank" rel="noopener" style="font-size: 13px; color: #F3EEEB; text-decoration: underline; text-underline-offset: 3px">Đặt lịch</a>
-</div>
-</div>
-
-<div style="display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: baseline; padding: 18px 0; border-top: 1px solid #2E2A2B">
-<span style="font-size: 13px; color: #8C8280; width: 32px">05</span>
-<h3 style="margin: 0; font-size: clamp(18px, 2vw, 26px); font-weight: 500; letter-spacing: -0.01em; flex: 1 1 240px">Xóa xăm & xóa chân mày cũ</h3>
-<p style="margin: 0; color: #B9AFAB; font-size: 15px; line-height: 1.55; flex: 1 1 320px; max-width: 440px">Xóa dần mày cũ bị lỗi màu, sai dáng hoặc hình xăm không còn ưng ý, qua từng lần xóa.</p>
-<div style="display: flex; flex-direction: column; gap: 4px; align-items: flex-start; min-width: 120px">
-<span style="font-size: 14px; color: #F48FA4">Giá: Liên hệ</span>
-
-<a href="https://calendar.app.google/KLJ7TQnn7QG9tqvp9" target="_blank" rel="noopener" style="font-size: 13px; color: #F3EEEB; text-decoration: underline; text-underline-offset: 3px">Đặt lịch</a>
-</div>
-</div>
-
-<div style="display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: baseline; padding: 18px 0; border-top: 1px solid #2E2A2B">
-<span style="font-size: 13px; color: #8C8280; width: 32px">06</span>
-<h3 style="margin: 0; font-size: clamp(18px, 2vw, 26px); font-weight: 500; letter-spacing: -0.01em; flex: 1 1 240px">Nối mi</h3>
-<p style="margin: 0; color: #B9AFAB; font-size: 15px; line-height: 1.55; flex: 1 1 320px; max-width: 440px">Mi classic, mi volume 2D – 8D và mi thiết kế (Katun, Anime, sole).</p>
-<div style="display: flex; flex-direction: column; gap: 4px; align-items: flex-start; min-width: 120px">
-<span style="font-size: 14px; color: #F48FA4">Classic: 250.000đ</span>
-<span style="font-size: 13px; color: #B9AFAB">Loại khác: Liên hệ</span>
-
-<a href="https://calendar.app.google/KLJ7TQnn7QG9tqvp9" target="_blank" rel="noopener" style="font-size: 13px; color: #F3EEEB; text-decoration: underline; text-underline-offset: 3px">Đặt lịch</a>
-</div>
-</div>
-
-<div style="display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: baseline; padding: 18px 0; border-top: 1px solid #2E2A2B">
-<span style="font-size: 13px; color: #8C8280; width: 32px">07</span>
-<h3 style="margin: 0; font-size: clamp(18px, 2vw, 26px); font-weight: 500; letter-spacing: -0.01em; flex: 1 1 240px">Uốn mi</h3>
-<p style="margin: 0; color: #B9AFAB; font-size: 15px; line-height: 1.55; flex: 1 1 320px; max-width: 440px">Mi cong tự nhiên, giữ nếp lâu, không cần kẹp mỗi sáng.</p>
-<div style="display: flex; flex-direction: column; gap: 4px; align-items: flex-start; min-width: 120px">
-<span style="font-size: 14px; color: #F48FA4">Giá: Liên hệ</span>
-
-<a href="https://calendar.app.google/KLJ7TQnn7QG9tqvp9" target="_blank" rel="noopener" style="font-size: 13px; color: #F3EEEB; text-decoration: underline; text-underline-offset: 3px">Đặt lịch</a>
-</div>
-</div>
-
-<div style="border-top: 1px solid #2E2A2B"></div>
-</section>
-
-<section id="khong-gian" style="max-width: 1320px; margin: 0 auto; padding: 0 24px 112px; display: flex; flex-direction: column; gap: 40px">
-<div style="display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: end">
-<div style="display: flex; flex-direction: column; gap: 16px">
-<p style="margin: 0; font-size: 13px; letter-spacing: 0.24em; text-transform: uppercase; color: #F48FA4">Không gian tiệm</p>
-<h2 style="margin: 0; font-size: clamp(36px, 4vw, 56px); font-weight: 500; letter-spacing: -0.02em; line-height: 1.1">Sạch sẽ, riêng tư, thoải mái</h2>
-</div>
-<p style="margin: 0; color: #B9AFAB; line-height: 1.7; max-width: 440px">Phòng làm sáng sủa, dụng cụ được bọc màng bảo vệ, có khu vực chờ riêng để bạn thư giãn.</p>
-</div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 12px">
-<figure style="margin: 0; display: flex; flex-direction: column; gap: 10px"><img src="images/trang-linh-lam-viec.jpg" alt="Chị Trang Linh đang phun mày cho khách" style="width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: 60% center; display: block; background: #241F20"><figcaption style="font-size: 13px; color: #8C8280">Chị Trang Linh đang làm cho khách</figcaption></figure>
-<figure style="margin: 0; display: flex; flex-direction: column; gap: 10px"><img src="images/khong-gian-cho.jpg" alt="Khu vực chờ của tiệm LIIU Beauty" style="width: 100%; aspect-ratio: 3 / 4; object-fit: cover; display: block; background: #241F20"><figcaption style="font-size: 13px; color: #8C8280">Khu vực chờ</figcaption></figure>
-<figure style="margin: 0; display: flex; flex-direction: column; gap: 10px"><img src="images/khong-gian-lam-viec.jpg" alt="Giường và dụng cụ phun xăm tại tiệm" style="width: 100%; aspect-ratio: 3 / 4; object-fit: cover; display: block; background: #241F20"><figcaption style="font-size: 13px; color: #8C8280">Khu vực làm dịch vụ</figcaption></figure>
-</div>
-</section>
-
-<section id="album" style="background: #F3EEEB; color: #131112; padding: 112px 24px">
-<div style="max-width: 1320px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px">
-<div style="display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: end">
-<h2 style="margin: 0; font-size: clamp(40px, 5vw, 72px); font-weight: 300; letter-spacing: -0.02em">Album <strong style="font-weight: 700">trước &amp; sau</strong></h2>
-<a href="https://www.facebook.com/profile.php?id=61583358686761&amp;sk=photos" style="color: #131112; font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase">Xem thêm trên Facebook →</a>
-</div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 12px">
-
-<figure style="margin: 0; display: flex; flex-direction: column; gap: 10px">
-<img src="images/album-xam-moi.jpg" alt="Xăm môi – trước / sau" style="width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block; background: #DDD3CE">
-<figcaption style="font-size: 13px; color: #4A4244">Xăm môi – trước / sau</figcaption>
-</figure>
-
-<figure style="margin: 0; display: flex; flex-direction: column; gap: 10px">
-<img src="images/album-chan-may.jpg" alt="Chân mày – trước / sau" style="width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block; background: #DDD3CE">
-<figcaption style="font-size: 13px; color: #4A4244">Chân mày – trước / sau</figcaption>
-</figure>
-
-<figure style="margin: 0; display: flex; flex-direction: column; gap: 10px">
-<img src="images/album-xoa-chan-may.jpg" alt="Xóa chân mày – trước / sau 1 tháng" style="width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block; background: #DDD3CE">
-<figcaption style="font-size: 13px; color: #4A4244">Xóa chân mày – trước / sau 1 tháng</figcaption>
-</figure>
-
-<figure style="margin: 0; display: flex; flex-direction: column; gap: 10px">
-<img src="images/album-noi-mi.jpg" alt="Nối mi" style="width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block; background: #DDD3CE">
-<figcaption style="font-size: 13px; color: #4A4244">Nối mi</figcaption>
-</figure>
-
-</div>
-</div>
-</section>
-
-<section id="video" style="max-width: 1320px; margin: 0 auto; padding: 112px 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 48px; align-items: center">
-<div style="display: flex; flex-direction: column; gap: 24px">
-<p style="margin: 0; font-size: 13px; letter-spacing: 0.24em; text-transform: uppercase; color: #F48FA4">Video ngắn</p>
-<h2 style="margin: 0; font-size: clamp(36px, 4vw, 56px); font-weight: 500; letter-spacing: -0.02em; line-height: 1.1">Xem quy trình thực tế tại LIIU</h2>
-<p style="margin: 0; color: #B9AFAB; line-height: 1.7">Từ tư vấn dáng, đo tỉ lệ, đến kết quả sau khi phun – minh bạch từng bước.</p>
-</div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(130px, 100%), 1fr)); gap: 12px">
-
-<button type="button" data-video="videos/noi-mi-ket-qua.mp4" aria-label="Phát video: Nối mi – kết quả thực tế" style="position: relative; display: block; aspect-ratio: 9 / 16; background: #241F20; color: #F3EEEB; border: 0; padding: 0; font: inherit; cursor: pointer; overflow: hidden; text-align: left">
-<img src="images/video-noi-mi-ket-qua.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block">
-<span style="position: absolute; left: 0; right: 0; bottom: 0; padding: 40px 12px 14px; background: linear-gradient(transparent, rgba(19,17,18,0.85)); display: flex; align-items: center; gap: 8px; font-size: 13px">
-<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M10 8.5l5 3.5-5 3.5z"></path></svg>Kết quả nối mi</span>
-</button>
-
-<a href="https://www.facebook.com/1836256361/videos/a.10222419063145501/1649634062581182" aria-label="Xem video trên Facebook: Chân mày sợi tả thực" style="position: relative; display: block; aspect-ratio: 9 / 16; background: #241F20; color: #F3EEEB; text-decoration: none; overflow: hidden">
-<img src="images/video-chan-may.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block">
-<span style="position: absolute; left: 0; right: 0; bottom: 0; padding: 40px 12px 14px; background: linear-gradient(transparent, rgba(19,17,18,0.85)); display: flex; align-items: center; gap: 8px; font-size: 13px">
-<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M10 8.5l5 3.5-5 3.5z"></path></svg>Chân mày sợi tả thực</span>
-</a>
-
-<a href="https://www.facebook.com/1836256361/videos/a.10222419063145501/24187854447520818" aria-label="Xem video trên Facebook: Xăm môi" style="position: relative; display: block; aspect-ratio: 9 / 16; background: #241F20; color: #F3EEEB; text-decoration: none; overflow: hidden">
-<img src="images/video-xam-moi.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block">
-<span style="position: absolute; left: 0; right: 0; bottom: 0; padding: 40px 12px 14px; background: linear-gradient(transparent, rgba(19,17,18,0.85)); display: flex; align-items: center; gap: 8px; font-size: 13px">
-<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M10 8.5l5 3.5-5 3.5z"></path></svg>Xăm môi</span>
-</a>
-
-<a href="https://www.facebook.com/reel/2200590337155278/" aria-label="Xem video trên Facebook: Nối mi" style="position: relative; display: block; aspect-ratio: 9 / 16; background: #241F20; color: #F3EEEB; text-decoration: none; overflow: hidden">
-<img src="images/video-noi-mi.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block">
-<span style="position: absolute; left: 0; right: 0; bottom: 0; padding: 40px 12px 14px; background: linear-gradient(transparent, rgba(19,17,18,0.85)); display: flex; align-items: center; gap: 8px; font-size: 13px">
-<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M10 8.5l5 3.5-5 3.5z"></path></svg>Nối mi</span>
-</a>
-
-</div>
-</section>
-
-<section id="tin-tuc" style="border-top: 1px solid #2E2A2B; padding: 112px 24px">
-<div style="max-width: 1320px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px">
-<p style="margin: 0; font-size: 13px; letter-spacing: 0.24em; text-transform: uppercase; color: #F48FA4">Bài viết</p>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 40px">
-
-<a href="bai-viet/phun-may-giu-duoc-bao-lau.html" style="text-decoration: none; display: flex; flex-direction: column; gap: 16px">
-<img src="images/album-chan-may.jpg" alt="Chân mày khách hàng LIIU Beauty trước và sau khi làm" style="width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: center 30%; display: block; background: #241F20">
-<p style="margin: 0; font-size: 13px; color: #8C8280">Kiến thức · 4 phút đọc</p>
-<h3 style="margin: 0; font-size: 24px; font-weight: 500; line-height: 1.35">Phun mày giữ được bao lâu và cách chăm sóc</h3>
-<p style="margin: 0; color: #B9AFAB; line-height: 1.65">Chân mày phun thường giữ màu khoảng 2 – 3 năm. Độ bền phụ thuộc vào kỹ thuật, loại da và nhất là cách bạn chăm sóc trong tháng đầu.</p>
-<span style="font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; color: #F48FA4">Đọc bài →</span>
-</a>
-
-<a href="bai-viet/kieng-gi-sau-phun-moi.html" style="text-decoration: none; display: flex; flex-direction: column; gap: 16px">
-<img src="images/bai-viet-moi.jpg" alt="Môi khách hàng LIIU Beauty ngay sau khi xăm môi" style="width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: center 55%; display: block; background: #241F20">
-<p style="margin: 0; font-size: 13px; color: #8C8280">Chăm sóc · 4 phút đọc</p>
-<h3 style="margin: 0; font-size: 24px; font-weight: 500; line-height: 1.35">Những điều cần tránh trong 7 ngày đầu sau phun môi</h3>
-<p style="margin: 0; color: #B9AFAB; line-height: 1.65">Tuần đầu là lúc môi bong vảy và quyết định màu lên đều hay loang. Đây là những việc nên tránh để môi lên màu đẹp nhất.</p>
-<span style="font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; color: #F48FA4">Đọc bài →</span>
-</a>
-
-</div>
-</div>
-</section>
-
-<section id="lien-he" style="background: #F48FA4; color: #131112; padding: 112px 24px">
-<div style="max-width: 1320px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 48px; align-items: start">
-<h2 style="margin: 0; font-size: clamp(44px, 6vw, 88px); font-weight: 700; letter-spacing: -0.03em; line-height: 1">Đặt lịch<br>ngay hôm nay.</h2>
-<div style="display: flex; flex-direction: column; gap: 24px">
-<p style="margin: 0; font-size: 17px; line-height: 1.9">Địa chỉ: 453/58 Lê Văn Sỹ, P. Nhiêu Lộc, TP.HCM<br>Điện thoại / Zalo: <a href="tel:0983325949" style="color: #131112">098 332 59 49</a><br>Email: <a href="mailto:liiubeauty.realisticbrows@gmail.com" style="color: #131112">liiubeauty.realisticbrows@gmail.com</a><br>Giờ mở cửa: 09:00 – 18:00, Thứ 2 – Chủ nhật</p>
-<div style="display: flex; flex-wrap: wrap; gap: 12px">
-<a href="https://calendar.app.google/KLJ7TQnn7QG9tqvp9" target="_blank" rel="noopener" style="background: #131112; color: #F3EEEB; text-decoration: none; padding: 16px 30px; font-weight: 700; font-size: 14px; letter-spacing: 0.06em; text-transform: uppercase">Đặt lịch online</a>
-<a href="tel:0983325949" style="border: 1px solid #131112; color: #131112; text-decoration: none; padding: 15px 30px; font-weight: 700; font-size: 14px; letter-spacing: 0.06em; text-transform: uppercase">Gọi ngay</a>
-<a href="https://zalo.me/0983325949" style="border: 1px solid #131112; color: #131112; text-decoration: none; padding: 15px 30px; font-weight: 700; font-size: 14px; letter-spacing: 0.06em; text-transform: uppercase">Nhắn Zalo</a>
-<a href="https://www.facebook.com/profile.php?id=61583358686761" style="border: 1px solid #131112; color: #131112; text-decoration: none; padding: 15px 30px; font-weight: 700; font-size: 14px; letter-spacing: 0.06em; text-transform: uppercase">Facebook</a>
-<a href="https://www.instagram.com/liiubeauty.realisticbrows" style="border: 1px solid #131112; color: #131112; text-decoration: none; padding: 15px 30px; font-weight: 700; font-size: 14px; letter-spacing: 0.06em; text-transform: uppercase">Instagram</a>
-</div>
-<a href="https://www.google.com/maps/search/?api=1&amp;query=LIIU+Beauty+453%2F58+L%C3%AA+V%C4%83n+S%E1%BB%B9" aria-label="Mở bản đồ chỉ đường tới LIIU Beauty trên Google Maps" style="display: block; position: relative; text-decoration: none">
-<img src="images/ban-do.jpg" alt="Bản đồ vị trí LIIU Beauty, hẻm 453 Lê Văn Sỹ" style="width: 100%; aspect-ratio: 1028 / 560; object-fit: cover; display: block; background: #241F20">
-<span style="position: absolute; right: 14px; bottom: 14px; background: #131112; color: #F3EEEB; padding: 14px 22px; font-weight: 700; font-size: 14px; letter-spacing: 0.06em; text-transform: uppercase; display: flex; align-items: center; gap: 10px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>Chỉ đường</span>
-</a>
-</div>
-</div>
-</section>
-
-<footer style="max-width: 1320px; margin: 0 auto; padding: 32px 24px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; font-size: 13px; color: #8C8280">
-<span>© LIIU Beauty</span><span>453/58 Lê Văn Sỹ, P. Nhiêu Lộc, TP.HCM · 098 332 59 49 · 09:00 – 18:00 mỗi ngày</span>
-</footer>
-</div>
-<dialog id="video-box" aria-label="Xem video" style="padding: 0; border: 0; background: transparent; max-width: 100vw; max-height: 100vh; overflow: visible">
-<div style="position: relative; display: flex; flex-direction: column; align-items: center; gap: 12px">
-<button type="button" id="video-close" aria-label="Đóng video" style="align-self: flex-end; width: 44px; height: 44px; border: 0; border-radius: 50%; background: #F3EEEB; color: #131112; font-size: 24px; line-height: 1; cursor: pointer">×</button>
-<video id="video-player" controls playsinline style="display: block; width: auto; height: auto; max-width: calc(100vw - 32px); max-height: calc(100vh - 100px); background: #000"></video>
-</div>
+<dialog id="video-box" aria-label="Xem video">
+  <button type="button" id="video-close" aria-label="Đóng video">×</button>
+  <video id="video-player" controls playsinline></video>
 </dialog>
-<style>#video-box::backdrop{background:rgba(10,9,9,.88)}</style>
+
+<script src="engine/scrollcraft.js"></script>
 <script>
-{
-  const box = document.getElementById('video-box');
-  const player = document.getElementById('video-player');
-  const close = () => { player.pause(); player.removeAttribute('src'); player.load(); box.close(); };
-  document.querySelectorAll('[data-video]').forEach(btn => btn.addEventListener('click', () => {
-    player.src = btn.dataset.video;
-    box.showModal();
-    player.play().catch(() => {});
-  }));
+(function () {
+  var doc = document.documentElement;
+  doc.classList.add('js');
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  // Under reduced motion the signature does not run: the peak shows both
+  // photos side by side, so it does not need three screens of pinned travel.
+  if (reduce) {
+    document.getElementById('chan-may').setAttribute('data-sc-span', '1.3');
+    // The rail becomes a native sideways scroll region (engine floor), so
+    // holding it pinned for four screens would be dead scroll.
+    document.getElementById('bo-suu-tap').setAttribute('data-sc-span', '1.3');
+  }
+
+  ScrollCraft.mount(document.body);
+
+  /* -------------------------------------------------- index highlight */
+  var links = {};
+  document.querySelectorAll('.idx a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+  var current = null;
+  function mark(id) {
+    if (id === current || !links[id]) return;
+    if (current && links[current]) links[current].removeAttribute('aria-current');
+    links[id].setAttribute('aria-current', 'true');
+    current = id;
+    var a = links[id], box = a.closest('.idx');
+    if (box.scrollWidth > box.clientWidth) box.scrollTo({ left: a.offsetLeft - 24, behavior: reduce ? 'auto' : 'smooth' });
+  }
+  var secs = Object.keys(links).map(function (id) { return document.getElementById(id); }).filter(Boolean);
+  function pickSection() {
+    var probe = innerHeight * 0.4, best = secs[0];
+    for (var i = 0; i < secs.length; i++) if (secs[i].getBoundingClientRect().top <= probe) best = secs[i];
+    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) best = secs[secs.length - 1];
+    mark(best.id);
+  }
+  addEventListener('scroll', pickSection, { passive: true });
+  pickSection();
+
+  /* ---------------------------------------- hero: pointer depth (fine) */
+  var scene = document.getElementById('scene');
+  if (finePointer && !reduce && scene) {
+    var tx = 0, ty = 0, cx = 0, cy = 0, running = false;
+    var hero = document.getElementById('nguoi-lam');
+    hero.addEventListener('pointermove', function (e) {
+      var r = scene.getBoundingClientRect();
+      tx = Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width / 2)) / (r.width / 2)));
+      ty = Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height / 2)) / (r.height / 2)));
+      if (!running) { running = true; requestAnimationFrame(step); }
+    });
+    hero.addEventListener('pointerleave', function () { tx = 0; ty = 0; if (!running) { running = true; requestAnimationFrame(step); } });
+    function step() {
+      cx += (tx - cx) * 0.08; cy += (ty - cy) * 0.08;
+      scene.style.setProperty('--mx', cx.toFixed(4));
+      scene.style.setProperty('--my', cy.toFixed(4));
+      if (Math.abs(tx - cx) > 0.001 || Math.abs(ty - cy) > 0.001) requestAnimationFrame(step); else running = false;
+    }
+  }
+
+  /* -------------------------- signature: hair strokes reveal the result */
+  var act = document.getElementById('chan-may');
+  var cv = document.getElementById('sig');
+  if (!reduce && cv && cv.getContext) {
+    var W = 478, H = 298;
+    var before = new Image(), after = new Image(), loaded = 0;
+    before.src = 'images/v7/chan-may-truoc.jpg';
+    after.src = 'images/v7/chan-may-sau.jpg';
+    before.onload = after.onload = function () { if (++loaded === 2) start(); };
+
+    function rng(seed) { return function () { seed |= 0; seed = seed + 0x6D2B79F5 | 0; var t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+    var R = rng(20251206);
+
+    // The brow in the "before" photo runs from its head near x 300 (by the nose)
+    // to its tail near x 120. Hairs at the head stand up; along the body they
+    // lean toward the tail. Strokes start ON the brow, then spread to fill.
+    function browY(x) { return 116 - 20 * Math.sin(Math.PI * Math.min(1, Math.max(0, (x - 110) / 210))); }
+    function browAngle(x) { var k = Math.min(1, Math.max(0, (x - 120) / 185)); return (-168 + 70 * k) * Math.PI / 180; }
+
+    var strokes = [];
+    for (var i = 0; i < 150; i++) {
+      var x = 118 + R() * 190, y = browY(x) + (R() - 0.5) * 18;
+      strokes.push({ x: x, y: y, a: browAngle(x) + (R() - 0.5) * 0.35, len: 16 + R() * 16, w: 5 + R() * 3, bend: (R() - 0.5) * 0.6, brow: true });
+    }
+    var fill = [], step = 11;
+    for (var gy = -step; gy < H + step; gy += step) for (var gx = -step; gx < W + step; gx += step) {
+      var fx = gx + R() * step, fy = gy + R() * step;
+      var d = Math.hypot((fx - 215) * 0.8, (fy - 108) * 1.3) + R() * 40;
+      fill.push({ x: fx, y: fy, a: browAngle(Math.min(310, Math.max(120, fx))) + (R() - 0.5) * 0.5, len: 28 + R() * 18, w: 10 + R() * 4, bend: (R() - 0.5) * 0.7, d: d });
+    }
+    fill.sort(function (a, b) { return a.d - b.d; });
+    strokes = strokes.concat(fill);
+    var NB = 150, N = strokes.length;
+    // Timeline in act progress: a deliberate still frame first (authored
+    // silence), the brow itself next with the most room, then the fill.
+    var T0 = 0.10, TB = 0.42, T1 = 0.86, DUR = 0.07;
+    strokes.forEach(function (s, k) {
+      s.t0 = k < NB ? T0 + (TB - T0) * (k / NB) : TB + (T1 - TB) * ((k - NB) / (N - NB));
+      var c = Math.cos(s.a), sn = Math.sin(s.a);
+      s.x1 = s.x + c * s.len; s.y1 = s.y + sn * s.len;
+      s.cx = (s.x + s.x1) / 2 - sn * s.len * s.bend; s.cy = (s.y + s.y1) / 2 + c * s.len * s.bend;
+    });
+
+    var ctx = cv.getContext('2d');
+    var mask = document.createElement('canvas'), mctx = mask.getContext('2d');
+    var scale = 1, lastP = -1, lastW = 0;
+
+    function size() {
+      var cssW = cv.getBoundingClientRect().width || 600;
+      var dpr = Math.min(devicePixelRatio || 1, 2);
+      var pw = Math.round(cssW * dpr);
+      if (pw === lastW) return;
+      lastW = pw;
+      cv.width = mask.width = pw;
+      cv.height = mask.height = Math.round(pw * H / W);
+      scale = pw / W;
+      lastP = -1;
+    }
+    function q(s, t) {
+      var u = 1 - t;
+      return [u * u * s.x + 2 * u * t * s.cx + t * t * s.x1, u * u * s.y + 2 * u * t * s.cy + t * t * s.y1];
+    }
+    function pathTo(c, s, t) {
+      c.beginPath(); c.moveTo(s.x, s.y);
+      var n = 8;
+      for (var j = 1; j <= n; j++) { var pt = q(s, t * j / n); c.lineTo(pt[0], pt[1]); }
+    }
+    // The two photos are framed a little differently; this lines the eyes up.
+    function drawAfter(c) { c.drawImage(after, 13 - W * 0.03, 5 - H * 0.03, W * 1.06, H * 1.06); }
+
+    function render(p) {
+      ctx.setTransform(scale, 0, 0, scale, 0, 0);
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.globalAlpha = 1;
+      ctx.drawImage(before, 0, 0, W, H);
+      if (p <= T0) return;
+
+      mctx.setTransform(scale, 0, 0, scale, 0, 0);
+      mctx.globalCompositeOperation = 'source-over';
+      mctx.clearRect(0, 0, W, H);
+      mctx.lineCap = 'round'; mctx.lineJoin = 'round'; mctx.strokeStyle = '#fff';
+      var tips = [];
+      for (var k = 0; k < N; k++) {
+        var s = strokes[k];
+        var t = (p - s.t0) / DUR;
+        if (t <= 0) break;
+        if (t > 1) t = 1;
+        mctx.lineWidth = s.w;
+        pathTo(mctx, s, t); mctx.stroke();
+        if (t < 1 && s.brow) tips.push([s, t]);
+      }
+      mctx.globalCompositeOperation = 'source-in';
+      drawAfter(mctx);
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.drawImage(mask, 0, 0);
+      ctx.setTransform(scale, 0, 0, scale, 0, 0);
+
+      // The pen: a fine ink line rides only the hairs still being drawn, so
+      // the finished photo is never painted over.
+      ctx.strokeStyle = 'rgba(48, 30, 26, 0.55)'; ctx.lineCap = 'round';
+      for (var m = 0; m < tips.length; m++) { ctx.lineWidth = 1.1; pathTo(ctx, tips[m][0], tips[m][1]); ctx.stroke(); }
+
+      // Close the last gaps between strokes, then hold the untouched result.
+      if (p > T1) {
+        ctx.globalAlpha = Math.min(1, (p - T1) / (0.97 - T1));
+        drawAfter(ctx);
+        ctx.globalAlpha = 1;
+      }
+    }
+
+    function start() {
+      doc.classList.add('js-sig');
+      size();
+      addEventListener('resize', size);
+      (function loop() {
+        var p = parseFloat(act.style.getPropertyValue('--sc-p')) || 0;
+        var r = act.getBoundingClientRect();
+        if (r.bottom > -100 && r.top < innerHeight + 100 && Math.abs(p - lastP) > 0.0004) { lastP = p; render(p); }
+        requestAnimationFrame(loop);
+      })();
+    }
+  }
+
+  /* ----------- keyboard: focus inside the rail scrolls it into view */
+  var colAct = document.getElementById('bo-suu-tap');
+  var rail = colAct.querySelector('[data-sc-pan]');
+  rail.addEventListener('focusin', function (e) {
+    if (reduce) return;
+    var item = e.target.closest('.obj, .rail__note, .rail__lead');
+    if (!item) return;
+    var over = rail.scrollWidth - innerWidth;
+    var travel = colAct.offsetHeight - innerHeight;
+    if (over <= 0 || travel <= 0) return;
+    var want = item.offsetLeft + item.offsetWidth / 2 - innerWidth / 2;
+    var p = Math.max(0, Math.min(1, want / (over * 1.02)));
+    var top = colAct.getBoundingClientRect().top + scrollY;
+    // After the browser's own focus scroll, and instant: the page's smooth
+    // scroll-behavior would otherwise animate past the target.
+    requestAnimationFrame(function () { scrollTo({ top: top + p * travel, behavior: 'instant' }); });
+  });
+
+  /* --------------------------------------------------------- video box */
+  var box = document.getElementById('video-box');
+  var player = document.getElementById('video-player');
+  function close() { player.pause(); player.removeAttribute('src'); player.load(); box.close(); }
+  document.querySelectorAll('[data-video]').forEach(function (btn) {
+    btn.addEventListener('click', function () { player.src = btn.dataset.video; box.showModal(); player.play().catch(function () {}); });
+  });
   document.getElementById('video-close').addEventListener('click', close);
-  box.addEventListener('click', e => { if (e.target === box) close(); });
-  box.addEventListener('cancel', e => { e.preventDefault(); close(); });
-}
+  box.addEventListener('click', function (e) { if (e.target === box) close(); });
+  box.addEventListener('cancel', function (e) { e.preventDefault(); close(); });
+})();
 </script>
 </body>
 </html>

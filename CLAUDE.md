@@ -16,7 +16,7 @@ Dự án được làm trong Claude chat, sau đó chuyển sang Claude Code đ�
 1. **Mỗi lần sửa = một version mới, không ghi đè bản cũ.** Người dùng yêu cầu rõ để luôn quay lại được.
    - Commit lên `main`, rồi lưu thêm một nhánh `version-N` trỏ đúng commit đó:
      `git push origin main` và `git push origin HEAD:refs/heads/version-N`
-   - Các version hiện có: `version-1` → `version-6` (xem mục 6). **Version tiếp theo là `version-7`.**
+   - Các version hiện có: `version-1` → `version-7` (xem mục 6). **Version tiếp theo là `version-8`.**
    - Báo người dùng: version mới là số mấy, khác bản trước ở đâu.
    - Quay lại bản cũ: đưa nội dung của `version-N` về `main` bằng một commit mới (không xóa lịch sử), hoặc đổi Branch trong Settings → Pages.
    - (Trong phiên Claude chat, proxy không cho push tag nên dùng nhánh thay cho tag. Ở Claude Code có thể dùng thêm tag nếu muốn, nhưng vẫn giữ nhánh `version-N` cho thống nhất.)
@@ -31,7 +31,9 @@ Dự án được làm trong Claude chat, sau đó chuyển sang Claude Code đ�
 ## 2. Cấu trúc & kỹ thuật
 
 ```
-index.html                         Trang chủ (HTML + CSS inline, một ít JS cuối trang cho hộp xem video)
+index.html                         Trang chủ (từ version-7: làm lại bằng skill Scroll Craft; CSS trong <style>, JS cuối trang)
+engine/scrollcraft.js, .css        Bộ máy cuộn Scroll Craft (MIT, LICENSE.txt). KHÔNG sửa; chỉ đổi token màu/font trong index.html
+images/v7/                         Ảnh cắt từ album chân mày (trước/sau) cho hiệu ứng ở phần Chân mày
 bai-viet/phun-may-giu-duoc-bao-lau.html
 bai-viet/kieng-gi-sau-phun-moi.html
 images/                            Toàn bộ ảnh (logo, chủ tiệm, không gian, album, ảnh bìa video, bản đồ, bài viết)
@@ -55,7 +57,18 @@ CLAUDE.md                          File này
 - Logo: `images/logo.png` (bản cho nền tối, chữ BEAUTY màu sáng), `images/logo-sang.png` (màu gốc, dùng làm favicon).
 - Thẻ `og:image` đang dùng URL tuyệt đối `https://tphongqckng-bit.github.io/liiu-beauty/images/...`. **Khi gắn tên miền riêng phải đổi lại** ở cả 3 file HTML.
 
-### Thứ tự các phần trên trang chủ
+### Thứ tự các phần trên trang chủ (từ version-7)
+Trang dạng "phòng trưng bày": mỗi phần là một hiện vật có nhãn (Tên / Loại / Chi tiết). Thanh trên cùng là mục lục hiện vật.
+1. `#nguoi-lam` Hero: "Đẹp tự nhiên. Tinh tế từng nét.", 3 lớp ảnh trượt lệch nhịp (parallax) + nhãn chị Trang Linh
+2. `#dich-vu` Bảy dịch vụ (thời gian, giá thật)
+3. `#chan-may` ĐIỂM NHẤN: ghim màn hình, cuộn tới đâu canvas vẽ từng sợi mày tới đó để lộ ảnh "sau" đè lên ảnh "trước". Code trong script cuối trang (canvas `#sig`). Không JS / giảm chuyển động: hiện 2 ảnh tĩnh `.peak__static`
+4. `#bo-suu-tap` Bộ sưu tập kéo ngang: Xăm môi, Xóa mày cũ, Nối mi, Video nối mi (nút mở hộp video), Tốt nghiệp, Bylips – Pen, WULOP 2025
+5. `#khong-gian` Không gian tiệm (ảnh lớn lộ ra bằng một đường gạt)
+6. `#lien-he` Tấm nhãn đặt lịch: địa chỉ, SĐT/Zalo, email, giờ, các nút, bản đồ, 2 bài viết, footer
+- Người dùng bật "giảm chuyển động": script đổi độ dài phần ghim (`#chan-may`, `#bo-suu-tap`) xuống 1.3 trước khi mount.
+- Hồ sơ thiết kế (BRIEF, PLAN, ảnh kiểm tra) nằm ngoài repo: `../scrollcraft/builds/liiu-v7/`.
+
+### Thứ tự các phần cũ (version-1 → version-6, để tham khảo)
 1. Header: logo, menu (Dịch vụ, Không gian, Album, Video, Bài viết, Liên hệ), nút "Đặt lịch online"
 2. Hero: "Đẹp tự nhiên. Tinh tế từng nét." + nút đặt lịch
 3. Người sáng lập: ảnh chân dung đen trắng, giới thiệu chị Trang Linh, "2 năm kinh nghiệm", "Thái Lan"
@@ -132,3 +145,4 @@ CLAUDE.md                          File này
 | `version-4` | Video nối mi thành ảnh bìa nhỏ như các video khác; bấm vào mở hộp xem đúng kích thước video |
 | `version-5` | Thêm file bàn giao này (CLAUDE.md), cập nhật README — giao diện không đổi |
 | `version-6` | Thêm giá nối mi classic 250.000đ (loại khác vẫn Liên hệ). Lần đầu làm qua pull request (nhánh `them-gia`) |
+| `version-7` | Làm lại toàn bộ trang chủ bằng skill Scroll Craft: dạng phòng trưng bày, hero 3 lớp ảnh, phần chân mày "vẽ từng sợi" theo cuộn, bộ sưu tập kéo ngang. Nội dung/giá/liên hệ giữ nguyên (nhánh `lam-lai-v7`) |
